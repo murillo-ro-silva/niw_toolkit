@@ -1,0 +1,24 @@
+name: 'niw_ews_toolkit'
+version: '1.0.0'
+config-version: 2
+profile: 'niw_ews_duckdb'
+
+model-paths: ['models']
+seed-paths: ['seeds']
+macro-paths: ['macros']
+analysis-paths: ['analyses']
+target-path: 'target'
+clean-targets: ['target', 'dbt_packages']
+
+models:
+  niw_ews_toolkit:
+    +materialized: table
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table

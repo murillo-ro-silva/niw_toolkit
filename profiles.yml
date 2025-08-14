@@ -1,0 +1,7 @@
+niw_ews_duckdb:
+  outputs:
+    dev:
+      type: duckdb
+      path: data/niw_ews.duckdb
+      threads: 4
+  target: dev
